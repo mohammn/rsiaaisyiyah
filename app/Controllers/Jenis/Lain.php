@@ -11,8 +11,7 @@ use App\Models\Rm26fKerohanianModel;
 use App\Models\Rm26hKepercayaanModel;
 use App\Models\Rm26iPeyimpananBarangModel;
 use App\Models\Rm26iPeyimpananBarangDataModel;
-
-
+use App\Models\CatatanMppModel;
 
 use function PHPSTORM_META\type;
 
@@ -26,6 +25,7 @@ class Lain extends BaseController
     protected $rm26hKepercayaanModel;
     protected $rm26iPenyimpananBarangModel;
     protected $rm26iPenyimpananBarangDataModel;
+    protected $catatanMppModel;
 
     public function __construct()
     {
@@ -40,6 +40,7 @@ class Lain extends BaseController
         $this->rm26hKepercayaanModel = new Rm26hKepercayaanModel();
         $this->rm26iPenyimpananBarangModel = new Rm26iPeyimpananBarangModel();
         $this->rm26iPenyimpananBarangDataModel = new Rm26iPeyimpananBarangDataModel();
+        $this->catatanMppModel = new CatatanMppModel();
     }
 
     public function index($noRawat)
@@ -67,6 +68,14 @@ class Lain extends BaseController
         $rm26hKepercayaan = $this->rm26hKepercayaanModel->where('noRawat', $noRawat)->first();
         $rm26iPenyimpananBarang = $this->rm26iPenyimpananBarangModel->where('noRawat', $noRawat)->first();
         $rm26iPenyimpananBarangData = $this->rm26iPenyimpananBarangDataModel->where('idPenyimpanan', $rm26iPenyimpananBarang['id'] ?? 0)->first();
+        $catatanMpp = $this->catatanMppModel->getCatatanWithPegawai($noRawat);
+
+        //mulai pengecekan status CatatanMPP
+        $statusCatatanMpp = [];
+        for ($i = 0; $i < count($catatanMpp); $i++) {
+            $statusCatatanMpp[$i] = $this->cekSemuaKolom($catatanMpp[$i], []);
+        }
+        //end pengecekan status CatatanMPP
 
         $status = [
             "rm26ePendapatLain" => $this->cekSemuaKolom($rm26ePendapatLain, ['ttdWali']),
@@ -74,6 +83,7 @@ class Lain extends BaseController
             "rm26fKerohanian" => $this->cekSemuaKolom($rm26fKerohanian, ['ttdWali']),
             "rm26hKepercayaan" => $this->cekSemuaKolom($rm26hKepercayaan, ['ttdWali']),
             "rm26iPenyimpananBarang" => (!empty($rm26iPenyimpananBarangData) && count((array)$rm26iPenyimpananBarangData) > 0) ? $this->cekSemuaKolom($rm26iPenyimpananBarang, ['ttdWali']) : ['Tidak Lengkap', ['Data belum diisi']],
+            "catatanMpp" => $statusCatatanMpp,
         ];
 
         $data = (object) [
@@ -83,6 +93,7 @@ class Lain extends BaseController
             'rm26fKerohanian'  => $rm26fKerohanian,    // Biarkan null jika data tidak ada
             'rm26hKepercayaan'  => $rm26hKepercayaan,    // Biarkan null jika data tidak ada
             'rm26iPenyimpananBarang'  => $rm26iPenyimpananBarang,    // Biarkan null jika data tidak ada
+            'catatanMpp'  => $catatanMpp,    // Biarkan null jika data tidak ada
 
             'status'  => $status    // Biarkan null jika data tidak ada
         ];

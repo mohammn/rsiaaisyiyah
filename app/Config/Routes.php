@@ -6,6 +6,8 @@ use CodeIgniter\Router\RouteCollection;
  * @var RouteCollection $routes
  */
 
+$routes->get('/rm/catatanMpp/cetak/(:any)', 'Rm\CatatanMpp::cetak/$1');
+
 $routes->post('/farmasi/obatPulang/ubahWaktu', 'Farmasi\ObatPulang::ubahWaktu');
 $routes->post('/farmasi/obatPulang/simpanTtd', 'Farmasi\ObatPulang::simpanTtd');
 $routes->post('/farmasi/obatPulang/hapus', 'Farmasi\ObatPulang::hapus');

@@ -139,6 +139,37 @@
                             <?php endif; ?>
                         </td>
                     </tr>
+                    <?php if ($data->catatanMpp) : ?>
+                        <?php for ($i = 0; $i < count($data->catatanMpp); $i++) : ?>
+                            <tr>
+                                <td>Catatan Manager Pelayanan Pasien (MPP) <?= !empty($data->catatanMpp[$i]['tgl_implementasi']) ? date('d-m-Y', strtotime($data->catatanMpp[$i]['tgl_implementasi'])) : '' ?></td>
+                                <td>
+                                    <span class="badge-estetik <?= $data->status["catatanMpp"][$i][0] === 'Lengkap' ? 'bg-vibrant-teal' : 'bg-vibrant-red' ?>"
+                                        title="<?= htmlspecialchars(implode(', ', $data->status["catatanMpp"][$i][1])) ?>">
+                                        <?= $data->status["catatanMpp"][$i][0] ?>
+                                    </span>
+                                </td>
+                                <td><span class="badge-estetik bg-vibrant-teal">Sudah</span></td>
+                                <td>
+                                    <a href="<?= base_url('/rm/catatanMpp/cetak/' . str_replace('/', '-', $data->pasien['no_rawat']) . " /" . $data->catatanMpp[$i]["tgl_implementasi"])  ?>" target="_blank" style="text-decoration: none;" class="btn-estetik btn-sm-estetik bg-vibrant-teal"><i class="fas fa-print"></i> Cetak</a>
+                                </td>
+                            </tr>
+                        <?php endfor; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td>Catatan Manager Pelayanan Pasien (MPP)</td>
+                            <td>
+                                <span class="badge-estetik bg-vibrant-red"
+                                    title="Belum diisi">
+                                    Belum
+                                </span>
+                            </td>
+                            <td><span class="badge-estetik bg-vibrant-red">Belum</span></td>
+                            <td>
+                                <i style="color:red;">Isi di khanza</i>
+                            </td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>

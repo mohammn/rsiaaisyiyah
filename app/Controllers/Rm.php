@@ -47,6 +47,7 @@ use App\Models\Rm9aTransferPasienModel;
 use App\Models\Rm7bPengkajianModel;
 use App\Models\Rm11b2StatusAnestesiModel;
 use App\Models\Rm11b2MonitoringAnestesiModel;
+use App\Models\CatatanMppModel;
 
 use function PHPSTORM_META\type;
 
@@ -97,6 +98,7 @@ class Rm extends BaseController
     protected $rm7bPengkajianModel;
     protected $rm11b2StatusAnestesiModel;
     protected $rm11b2MonitoringAnestesiModel;
+    protected $catatanMppModel;
 
     public function __construct()
     {
@@ -149,6 +151,7 @@ class Rm extends BaseController
         $this->rm7bPengkajianModel = new Rm7bPengkajianModel();
         $this->rm11b2StatusAnestesiModel = new Rm11b2StatusAnestesiModel();
         $this->rm11b2MonitoringAnestesiModel = new Rm11b2MonitoringAnestesiModel();
+        $this->catatanMppModel = new CatatanMppModel();
     }
     public function index($no_rawat)
     {
@@ -208,6 +211,7 @@ class Rm extends BaseController
         $rm7bPengkajian = $this->rm7bPengkajianModel->where('noRawat', $no_rawat)->first();
         $rm11b2StatusAnesetesi = $this->rm11b2StatusAnestesiModel->where('noRawat', $no_rawat)->first();
         $rm11b2MonitoringAnesetesi = $this->rm11b2MonitoringAnestesiModel->where('noRawat', $no_rawat)->first();
+        $catatanMpp = $this->catatanMppModel->getCatatanWithPegawai($no_rawat);
 
 
         // ================khusus SBAR=========================
@@ -310,6 +314,12 @@ class Rm extends BaseController
             $pengecualianRm27bKateter[] = 'c' . $i; // <-- TAMBAHAN: Menyisipkan field c1 sampai c17
         }
 
+        //mulai pengecekan status CatatanMPP
+        $statusCatatanMpp = [];
+        for ($i = 0; $i < count($catatanMpp); $i++) {
+            $statusCatatanMpp[$i] = $this->cekSemuaKolom($catatanMpp[$i], []);
+        }
+        //end pengecekan status CatatanMPP
 
         $status = [
             "skorPoudji" => $statusSKorPoudji,
@@ -348,6 +358,7 @@ class Rm extends BaseController
             "rm7bPengkajian" => $this->cekSemuaKolom($rm7bPengkajian, ['waktuVt', 'ttdPetugas', 'sumberDataLainnya', 'asalRujukan', 'pengantarRujukan', 'transportasiLainnya', 'hpht', 'hpl', 'mensLainnya', 'jumlahKawin', 'lamaKawin', 'jenisKbTerakhir', 'jenisGynekologiLainnya', 'jenisNamaObat', 'reaksiObat', 'jenisMakanan', 'reaksiMakanan', 'jenisAlergiLainnya', 'reaksiLainnya', 'riwayatAlergi', 'penyakitKronisLainnya', 'bakFrekuensi', 'bakVolume', 'bakWarna', 'bakKeluhan', 'babFrekuensi', 'babKonsistensi', 'babWarna', 'babKeluhan', 'tidurIstirahatKet', 'alatBantuKet', 'keadaanPsikologisLainnya', 'tingkatPendidikanLainnya', 'pekerjaanLainnya', 'tinggalBersamaLainnya', 'namaAsuransi', 'isiPembesaranLainnya', 'isiKontraksiLainnya', 'hisFrekuensi', 'hisLama', 'isiKelainanPalpasiLainnya', 'massaPanjang', 'massaLebar', 'djjFrekuensi', 'isiDjjLainnya', 'kelainanLainnyaKet', 'portioLainnyaKet', 'berbauKet', 'laserasiDerajat', 'periniumLainnyaKet', 'jahitanLainnyaKet']),
             "rm11b2StatusAnestesi" => $this->cekSemuaKolom($rm11b2StatusAnesetesi, ['anamnesaLainnya', 'keteranganAnestesi', 'keteranganKomplikasi', 'keteranganAlergi', 'pernafasan', 'pernafasan', 'pernafasanLainnyaCheck', 'pernafasanLainnyaText', 'pernafasanDbn', 'merokok', 'kardiovaskuler', 'kardiovaskulerLainnyaCheck', 'kardiovaskulerLainnyaText', 'kardiovaskulerDbn', 'alkohol', 'neuroMuskuloskeletal', 'neuroLainnyaCheck', 'neuroLainnyaText', 'neuroMuskuloskeletalDbn', 'catatanNeuro', 'renalEndokrin', 'renalLainnyaCheck', 'renalLainnyaText', 'renalEndokrinDbn', 'catatanRenal', 'hepatoGastro', 'hepatoLainnyaCheck', 'hepatoLainnyaText', 'hepatoGastroDbn', 'catatanHepato', 'organLainLain', 'organLainnyaCheck', 'organLainnyaText', 'organLainLainDbn', 'catatanOrganLain', 'obatAwal', 'permedikasiDetail', 'permedikasiLainnyaCheck', 'permedikasiLainnya', 'generalAnestesiTipe', 'gaLainnyaCheck', 'gaLainnyaText', 'obatInduksi', 'insufilasiText', 'sedatifDetail', 'sedatifLainnyaCheck', 'sedatifLainnya', 'analgetikDetail', 'analgetikLainnyaCheck', 'analgetikLainnya', 'pelumpuhDetail', 'pelumpuhLainnyaCheck', 'pelumpuhLainnya', 'obatMaintenance', 'inhalasiDetail', 'inhalasiLainnyaCheck', 'inhalasiLainnya', 'intravenaDetail', 'intravenaLainnyaCheck', 'intravenaLainnyaNama', 'intravenaLainnyaDosis', 'regionalAnestesiTipe', 'raLainnyaCheck', 'raLainnyaText', 'anestesiLokalDetail', 'anestesiLokalLainnyaCheck', 'anestesiLokalLainnya', 'additif1Check', 'additif1Nama', 'additif1Dosis', 'additif2Check', 'additif2Nama', 'additif2Dosis', 'masalahInduksiText', 'perubahanRencanaText', 'posisiLainnya']),
             "rm11b2MonitoringAnestesi" => $this->cekSemuaKolom($rm11b2MonitoringAnesetesi, ['ttdDokter', 'ttdPerawat', 'ttdPerawatRr', 'ttdAnestesi']),
+            "catatanMpp" => $statusCatatanMpp,
         ];
 
         // Tambahkan (object) di depan variabel agar array berubah jadi object
@@ -389,6 +400,7 @@ class Rm extends BaseController
             'rm7bPengkajian'  => $rm7bPengkajian,    // Biarkan null jika data tidak ada
             'rm11b2StatusAnestesi'  => $rm11b2StatusAnesetesi,    // Biarkan null jika data tidak ada
             'rm11b2MonitoringAnestesi'  => $rm11b2MonitoringAnesetesi,    // Biarkan null jika data tidak ada
+            'catatanMpp'  => $catatanMpp,    // Biarkan null jika data tidak ada
             'status'  => $status    // Biarkan null jika data tidak ada
         ];
 
