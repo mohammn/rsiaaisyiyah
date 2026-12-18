@@ -98,6 +98,25 @@
                             <?php endif; ?>
                         </td>
                     </tr>
+                    <tr>
+                        <td>Pengkajian Resep</td>
+                        <td>
+                            <span class="badge-estetik <?= $data->status["pengkajianResep"][0] === 'Lengkap' ? 'bg-vibrant-teal' : 'bg-vibrant-red' ?>"
+                                title="<?= htmlspecialchars(implode(', ', $data->status["pengkajianResep"][1])) ?>">
+                                <?= $data->status["pengkajianResep"][0] ?>
+                            </span>
+                        </td>
+                        <td><?= (!empty($data->pengkajianResep['dokter']) && !empty($data->pengkajianResep['perawat']) && !empty($data->pengkajianResep['farmasi']) && !empty($data->pengkajianResep['pengkajiResep'])) ? '<span class="badge-estetik bg-vibrant-teal">Sudah</span>' : '<span class="badge-estetik bg-vibrant-red">Belum</span>' ?></td>
+                        <td>
+                            <?php if ($data->pengkajianResep) : ?>
+                                <a href="<?= base_url(" farmasi/pengkajianResep/" . str_replace('/', '-', $data->pasien["no_rawat"])) ?>" style="text-decoration: none;" class="btn-estetik btn-sm-estetik bg-vibrant-purple"><i class="fas fa-search"></i> Lihat</a>
+                                <?= (!empty($data->pengkajianResep['dokter']) || !empty($data->pengkajianResep['pemberiObat']) || !empty($data->pengkajianResep['pemberiObatOral']) || !empty($data->pengkajianResep['apoteker'])) ? '<a href="' . base_url('/farmasi/pengkajianResep/cetak/' . str_replace('/', '-', $data->pasien['no_rawat'])) . '" target="_blank" style="text-decoration: none;" class="btn-estetik btn-sm-estetik bg-vibrant-teal"><i class="fas fa-print"></i> Cetak</a>' : '<a href="' . base_url('/farmasi/pengkajianResep/cetak/' . str_replace('/', '-', $data->pasien['no_rawat'])) . '" target="_blank" style="text-decoration: none;" class="btn-estetik btn-sm-estetik bg-vibrant-blue"><i class="fas fa-pen-nib"></i> TTD</a>' ?>
+                                <a href="<?= base_url('/farmasi/pengkajianResep/' . str_replace('/', '-', $data->pasien['no_rawat']))  ?>#modalHapus" style="text-decoration: none;" class="btn-estetik btn-sm-estetik bg-vibrant-red"><i class="fas fa-trash"></i> Hapus</a>
+                            <?php else: ?>
+                                <a href="<?= base_url(" farmasi/pengkajianResep/" . str_replace('/', '-', $data->pasien["no_rawat"])) ?>" class="btn-estetik btn-sm-estetik bg-vibrant-blue" style="text-decoration: none;"><i class="fas fa-plus"></i> Tambah</a>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>

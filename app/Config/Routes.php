@@ -8,6 +8,12 @@ use CodeIgniter\Router\RouteCollection;
 
 $routes->get('/rm/catatanMpp/cetak/(:any)', 'Rm\CatatanMpp::cetak/$1');
 
+$routes->post('/farmasi/pengkajianResep/ubahWaktu', 'Farmasi\PengkajianResep::ubahWaktu');
+$routes->post('/farmasi/pengkajianResep/hapus', 'Farmasi\PengkajianResep::hapus');
+$routes->post('/farmasi/pengkajianResep/simpan', 'Farmasi\PengkajianResep::simpan');
+$routes->get('/farmasi/pengkajianResep/cetak/(:any)', 'Farmasi\PengkajianResep::cetak/$1');
+$routes->get('/farmasi/pengkajianResep/(:any)', 'Farmasi\PengkajianResep::index/$1');
+
 $routes->post('/farmasi/obatPulang/ubahWaktu', 'Farmasi\ObatPulang::ubahWaktu');
 $routes->post('/farmasi/obatPulang/simpanTtd', 'Farmasi\ObatPulang::simpanTtd');
 $routes->post('/farmasi/obatPulang/hapus', 'Farmasi\ObatPulang::hapus');

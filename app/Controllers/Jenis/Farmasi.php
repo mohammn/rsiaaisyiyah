@@ -11,6 +11,7 @@ use App\Models\RekonsiliasiObatModel;
 use App\Models\RekonsiliasiObatDataModel;
 use App\Models\Rm20bUddsModel;
 use App\Models\Rm20bUddsDataModel;
+use App\Models\PengkajianResepModel;
 
 class Farmasi extends BaseController
 {
@@ -23,7 +24,7 @@ class Farmasi extends BaseController
     protected $lukaOperasiModel;
     protected $rm27cPlebitisModel;
     protected $rm27bKateterModel;
-
+    protected $pengkajianResepModel;
 
     public function __construct()
     {
@@ -37,6 +38,7 @@ class Farmasi extends BaseController
         $this->rekonsiliasiObatDataModel = new RekonsiliasiObatDataModel();
         $this->rm20bUddsModel = new Rm20bUddsModel();
         $this->rm20bUddsDataModel = new Rm20bUddsDataModel();
+        $this->pengkajianResepModel = new PengkajianResepModel();
     }
     public function index($noRawat)
     {
@@ -61,11 +63,13 @@ class Farmasi extends BaseController
         $rekonsiliasiObatData = $this->rekonsiliasiObatDataModel->where('noRawat', $noRawat)->first();
         $rm20bUdds = $this->rm20bUddsModel->where('noRawat', $noRawat)->first();
         $rm20bUddsData = $this->rm20bUddsDataModel->where('idUdds', ($rm20bUdds['id'] ?? 0))->first();
+        $pengkajianResep = $this->pengkajianResepModel->where('noRawat', $noRawat)->first();
 
         $status = [
             "obatPulang" => $this->cekSemuaKolom($obatPulang, ['ttdWali']),
             "rekonsiliasiObat" => $this->statusRekonsiliasiObat($rekonsiliasiObat, $rekonsiliasiObatData),
             "rm20bUdds" => (!empty($rm20bUddsData) && count((array)$rm20bUddsData) > 0) ? $this->cekSemuaKolom($rm20bUdds, []) : ['Tidak Lengkap', ['Data belum terisi']],
+            "pengkajianResep" => $this->cekSemuaKolom($pengkajianResep, ['isiAlergi']),
         ];
 
         $data = (object) [
@@ -73,6 +77,7 @@ class Farmasi extends BaseController
             'obatPulang'  => $obatPulang,
             'rekonsiliasiObat'  => $rekonsiliasiObat,    // Biarkan null jika data tidak ada
             'rm20bUdds'  => $rm20bUdds,    // Biarkan null jika data tidak ada
+            'pengkajianResep'  => $pengkajianResep,    // Biarkan null jika data tidak ada
             'status'  => $status    // Biarkan null jika data tidak ada
         ];
 
