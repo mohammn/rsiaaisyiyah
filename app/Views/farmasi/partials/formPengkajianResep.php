@@ -181,8 +181,23 @@
 
             <div class="alert alert-info" role="alert">
 
-                <label class="form-label fw-bold small text-secondary mb-0 text-nowrap">Ruangan :</label>
-                <input type="text" name="ruangan" id="ruangan" class="form-control" value="<?= $data->pengkajianResep['ruangan'] ?? '' ?>">
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label class="form-label fw-bold small text-secondary mb-0 text-nowrap">Ruangan :</label>
+                        <input type="text" name="ruangan" id="ruangan" class="form-control" value="<?= $data->pengkajianResep['ruangan'] ?? '' ?>">
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label fw-bold small text-secondary mb-0 text-nowrap">Dokter Ranap :</label>
+                        <select name="dokterRanap" id="dokterRanap" class="form-select">
+                            <option value="" <?= (empty($data->pengkajianResep['dokterRanap'])) ? 'selected' : '' ?> disabled>-- Pilih Dokter --</option>
+                            <?php for ($i = 0; $i < count($data->dokter); $i++) {
+                                $selected = (($data->pengkajianResep['dokterRanap'] ?? '') === $data->dokter[$i]["nm_dokter"]) ? 'selected' : '';
+                                echo '<option value="' . $data->dokter[$i]["nm_dokter"] . '" ' . $selected . '>' . $data->dokter[$i]["nm_dokter"] . '</option>';
+                            } ?>
+                        </select>
+                    </div>
+                </div>
 
                 <label class="form-label fw-bold small text-secondary mb-0 text-nowrap">Tindak Lanjut :</label>
                 <textarea name="tindaklanjut" id="tindaklanjut" class="form-control"><?= $data->pengkajianResep['tindaklanjut'] ?? '' ?></textarea>

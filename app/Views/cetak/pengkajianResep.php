@@ -222,6 +222,13 @@
                                 <?php endfor; ?>
                             </tbody>
                         </table>
+
+                        <h5>SIMM</h5>
+
+
+                        Paraf Dokter Pembuat Resep
+                        <div id="dokter1"></div>
+                        <?= $data->pengkajianResep["dokterRanap"] ?>
                     </div>
                     <div class="col-6">
                         <table class="table table-bordered table-sm">
@@ -269,9 +276,6 @@
                     </div>
                 </div>
 
-                Paraf Dokter Pembuat Resep
-                <div id="dokter1"></div>
-
                 <div class="row">
                     <div class="col-12 text-center">
                         <h6 class="fw-bold">Resep Obat Pulang</h6>
@@ -296,6 +300,11 @@
                                 <?php endfor; ?>
                             </tbody>
                         </table>
+
+
+                        Paraf Dokter Pembuat Resep
+                        <div id="dokter2"></div>
+                        <?= $data->pengkajianResep["dokter"] ?>
                     </div>
                     <div class="col-6">
                         <table class="table table-bordered table-sm">
@@ -343,14 +352,8 @@
                     </div>
                 </div>
 
-                <div class="row">
-                    <div class="col-6">
-                        Paraf Dokter Pembuat Resep
-                        <div id="dokter2"></div>
-                    </div>
-                    <div class="col-6">
-                        <b>Tindak Lanjut : </b> <?= $data->pengkajianResep['tindaklanjut'] ?>
-                    </div>
+                <div class="col-6">
+                    <b>Tindak Lanjut : </b> <?= $data->pengkajianResep['tindaklanjut'] ?>
                 </div>
 
                 <hr>
@@ -401,7 +404,7 @@
         correctLevel: QRCode.CorrectLevel.L // Error correction level (L, M, Q, H)
     });
     // Generate the QR code with the desired content
-    qrcode.makeCode("ttd <?= $data->pengkajianResep["dokter"] ?> pengkajian resep No Rwt <?= $data->pengkajianResep["noRawat"] ?>"); // Replace with your desired text or URL
+    qrcode.makeCode("ttd <?= $data->pengkajianResep["dokterRanap"] ?> pengkajian resep No Rwt <?= $data->pengkajianResep["noRawat"] ?>"); // Replace with your desired text or URL
 
     var qrcode = new QRCode(document.getElementById("dokter2"), {
         width: 50, // Set the width of the QR code

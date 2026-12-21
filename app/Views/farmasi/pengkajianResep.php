@@ -259,6 +259,7 @@
     function simpan(tujuanSimpan) {
         var noRawat = "<?= $data->pasien['no_rawat'] ?>";
         var dokter = ($("#dokter").val() || "").trim();
+        var dokterRanap = ($("#dokterRanap").val() || "").trim();
         var farmasi = ($("#farmasi").val() || "").trim();
         var perawat = ($("#perawat").val() || "").trim();
         var pengkajiResep = ($("#pengkajiResep").val() || "").trim();
@@ -270,6 +271,7 @@
             alergi: $("input[name='alergi']:checked").val() || "",
             isiAlergi: $("#isiAlergi").val().trim(),
             dokter: dokter,
+            dokterRanap: dokterRanap,
             farmasi: farmasi,
             perawat: perawat,
             pengkajiResep: pengkajiResep,

@@ -15,6 +15,7 @@ class PengkajianResepModel extends Model
         'alergi',
         'isiAlergi',
         'dokter',
+        'dokterRanap',
         'farmasi',
         'perawat',
         'pengkajiResep',

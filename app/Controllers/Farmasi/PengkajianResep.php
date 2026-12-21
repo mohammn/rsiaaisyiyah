@@ -94,6 +94,7 @@ class PengkajianResep extends BaseController
             "alergi"                 => $this->request->getPost("alergi"),
             "isiAlergi"              => $this->request->getPost("isiAlergi"),
             "dokter"                 => $this->request->getPost("dokter"),
+            "dokterRanap"                 => $this->request->getPost("dokterRanap"),
             "farmasi"                => $this->request->getPost("farmasi"),
             "perawat"                => $this->request->getPost("perawat"),
             "pengkajiResep"          => $this->request->getPost("pengkajiResep"),
